@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Arum Jennivia Sari</title>
+    <meta
+      name="description"
+      content="Koleksi proyek dan karya Arum Jennivia Sari — web development, UI/UX, dan lebih banyak lagi."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============== NAVBAR ============== -->
+    <nav class="navbar-custom">
+      <div
+        class="container d-flex align-items-center justify-content-between gap-3"
+      >
+        <a href="index.html" class="navbar-brand">
+          <span class="accent-g">J</span><span class="accent-w">. </span>Arum
+        </a>
+        <div class="d-none d-md-flex align-items-center gap-1">
+          <a href="index.html" class="nav-link-custom">Home</a>
+          <a href="portfolio.html" class="nav-link-custom active">Portfolio</a>
+          <a href="blog.html" class="nav-link-custom">Blog</a>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+          <button
+            class="navbar-toggler-custom d-md-none"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+      <div
+        class="container"
+        id="mobileMenu"
+        style="display: none; padding-top: 12px; padding-bottom: 12px"
+      >
+        <div class="d-flex flex-column gap-1">
+          <a href="index.html" class="nav-link-custom">Home</a>
+          <a href="portfolio.html" class="nav-link-custom active">Portfolio</a>
+          <a href="blog.html" class="nav-link-custom">Blog</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============== PAGE HERO ============== -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label">karyaku</p>
+          <h1 class="page-hero-title">
+            proyek yang pernah aku<br />
+            <span class="text-accent">bangun</span> &
+            <span class="text-warm">kerjain</span>
+          </h1>
+          <div class="divider-line center"></div>
+          <p class="page-hero-subtitle">
+            campuran proyek serius dan yang awalnya cuma iseng — tapi semua
+            dikerjain sampai selesai (walau masih error sampai sekarang). 🐛
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== FILTER TABS ============== -->
+    <section style="padding-bottom: 16px">
+      <div class="container reveal">
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="semua">Semua</button>
+          <button class="filter-btn" data-filter="web">🌐 Web App</button>
+          <button class="filter-btn" data-filter="ui">🎨 UI/UX</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== FEATURED PROJECT ============== -->
+    <section style="padding: 0 0 32px">
+      <div class="container reveal">
+        <p class="section-label mb-3">⭐ Featured Project</p>
+        <div
+          class="blog-card-featured project-card"
+          style="min-height: 260px; cursor: default"
+          data-filter-cat="web"
+        >
+          <div
+            class="project-thumb"
+            style="
+              background: linear-gradient(135deg, #e4edf7, #1b3a6b33);
+              min-height: 220px;
+            "
+          >
+            🛒
+            <span class="project-tag">Web App</span>
+          </div>
+          <div class="project-body" style="padding: 32px">
+            <p class="section-label mb-2">Proyek Andalan</p>
+            <h2
+              class="project-title"
+              style="font-size: 1.5rem; margin-bottom: 12px"
+            >
+              Point of Sale (POS) UMKM — PHP & CodeIgniter
+            </h2>
+            <p
+              class="project-desc"
+              style="font-size: 0.93rem; margin-bottom: 20px"
+            >
+              Aplikasi kasir berbasis web untuk UMKM lokal. Fitur meliputi
+              manajemen produk, transaksi penjualan real-time, laporan harian &
+              bulanan, dan manajemen stok. Dibangun dengan PHP & CodeIgniter 3
+              sebagai proyek tugas akhir SMK.
+            </p>
+            <div class="tech-stack mb-4">
+              <span class="tech-pill">PHP</span>
+              <span class="tech-pill">CodeIgniter 3</span>
+              <span class="tech-pill">Bootstrap 4</span>
+              <span class="tech-pill">MySQL</span>
+              <span class="tech-pill">jQuery</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link">🔗 Live Demo</a>
+              <a href="https://github.com/arumjenni" class="project-link warm"
+                >🐙 GitHub</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== PROJECT GRID ============== -->
+    <section style="padding: 0 0 100px">
+      <div class="container">
+        <div class="row g-4" id="projectGrid">
+          <!-- Project 2 -->
+          <div
+            class="col-md-6 col-lg-4 reveal reveal-delay-1"
+            data-filter-cat="ui"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="background: linear-gradient(135deg, #ddedf2, #4a7b8c33)"
+              >
+                🎨
+                <span class="project-tag warm">UI/UX</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">
+                  Rancangan Desain Aplikasi Penjualan Berbasis Website
+                </h3>
+                <p class="project-desc">
+                  Aplikasi penjualan berbasis web menggunakan dua user,yaitu
+                  admin dan kasir. Aplikasi ini masih di tahap rancangan desain.
+                  Dibuat dengan Figma, mencakup wireframe, mockup, dan prototype
+                  untuk aplikasi penjualan yang user-friendly dan modern.
+                </p>
+                <div class="tech-stack">
+                  <span class="tech-pill">Figma</span>
+                  <span class="tech-pill">Wireframe</span>
+                  <span class="tech-pill">Mockup</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://www.figma.com/design/RIg9L3gb7ByvkWuYIqF7gM/Desain-Antarmuka?node-id=0-1&t=MLeueBGJvtFBwn95-1"
+                    class="project-link"
+                    >🔗 Demo</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div
+            class="col-md-6 col-lg-4 reveal reveal-delay-2"
+            data-filter-cat="web"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="background: linear-gradient(135deg, #dce8f5, #2d5fa633)"
+              >
+                📊
+                <span class="project-tag" style="background: #2d5fa6"
+                  >Web App</span
+                >
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Aplikasi Rental Kendaraan</h3>
+                <p class="project-desc">
+                  Sistem manajemen rental kendaraan berbasis web. Fitur booking
+                  online, kalkulasi biaya otomatis, status ketersediaan unit
+                  real-time, dan laporan transaksi. Dibuat dengan PHP &
+                  CodeIgniter 3.
+                </p>
+                <div class="tech-stack">
+                  <span class="tech-pill">PHP</span>
+                  <span class="tech-pill">CodeIgniter 3</span>
+                  <span class="tech-pill">Bootstrap 4</span>
+                </div>
+                <div class="project-links">
+                  <a href="#" class="project-link">🔗 Demo</a>
+                  <a
+                    href="https://github.com/arumjenni"
+                    class="project-link warm"
+                    >🐙 Repo</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div
+            class="col-md-6 col-lg-4 reveal reveal-delay-3"
+            data-filter-cat="web"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="background: linear-gradient(135deg, #ddedf2, #4a7b8c33)"
+              >
+                📋
+                <span class="project-tag" style="background: #4a7b8c"
+                  >Web App</span
+                >
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Sistem Penjadwalan Guru</h3>
+                <p class="project-desc">
+                  Aplikasi penjadwalan berbasis web untuk lingkungan sekolah.
+                  Guru bisa membuat dan mengelola jadwal pelajaran, siswa bisa
+                  melihat jadwal mereka, dan admin bisa mengelola data semua
+                  pihak. Dibuat dengan PHP & CodeIgniter.
+                </p>
+                <div class="tech-stack">
+                  <span class="tech-pill">PHP</span>
+                  <span class="tech-pill">CodeIgniter 3</span>
+                  <span class="tech-pill">MySQL</span>
+                  <span class="tech-pill">Bootstrap</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/arumjenni"
+                    class="project-link warm"
+                    >🐙 GitHub</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5 -->
+          <div
+            class="col-md-6 col-lg-4 reveal reveal-delay-1"
+            data-filter-cat="web"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="background: linear-gradient(135deg, #e4edf7, #1b3a6b22)"
+              >
+                🎓
+                <span class="project-tag">Web App</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Website Portfolio ini</h3>
+                <p class="project-desc">
+                  Website portofolio + blog personal ini sendiri! Dibangun dari
+                  nol pakai HTML, CSS, JavaScript murni dan Bootstrap 5. Fitur
+                  dark mode, filter blog per kategori, dan modal reader artikel.
+                </p>
+                <div class="tech-stack">
+                  <span class="tech-pill">HTML/CSS/JS</span>
+                  <span class="tech-pill">Bootstrap 5</span>
+                  <span class="tech-pill">localStorage</span>
+                </div>
+                <div class="project-links">
+                  <a href="#" class="project-link">🔗 Live</a>
+                  <a
+                    href="https://github.com/arumjenni"
+                    class="project-link warm"
+                    >🐙 Repo</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6 -->
+          <div
+            class="col-md-6 col-lg-4 reveal reveal-delay-2"
+            data-filter-cat="ui"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="background: linear-gradient(135deg, #ddedf2, #4a7b8c33)"
+              >
+                🎨
+                <span class="project-tag warm">UI/UX</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Desain aplikasi market health</h3>
+                <p class="project-desc">
+                  Mendesain tampilan antarmuka aplikasi market health berbasis
+                  mobile yang lebih modern dan mudah digunakan. Dari sketsa
+                  wireframe sampai mockup high-fidelity.
+                </p>
+                <div class="tech-stack">
+                  <span class="tech-pill">Figma</span>
+                  <span class="tech-pill">Wireframe</span>
+                  <span class="tech-pill">Prototype</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://www.figma.com/design/mcGMVAsSz8pfpY4KqpLxAn/market-health?node-id=0-1&t=DZhkom2vtqpTlbca-1"
+                    class="project-link"
+                    >🔗 Figma</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 7 -->
+          <div
+            class="col-md-6 col-lg-4 reveal reveal-delay-3"
+            data-filter-cat="web"
+          >
+            <div class="project-card">
+              <div
+                class="project-thumb"
+                style="background: linear-gradient(135deg, #f5ece0, #8b5e3c22)"
+              >
+                📦
+                <span class="project-tag warm">Web App</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Manajemen Stok Barang</h3>
+                <p class="project-desc">
+                  Aplikasi pencatatan dan manajemen stok barang sederhana
+                  berbasis web. Bisa tambah/kurang stok, cek riwayat pergerakan
+                  barang, dan cetak laporan. Dibuat dengan PHP murni.
+                </p>
+                <div class="tech-stack">
+                  <span class="tech-pill">PHP</span>
+                  <span class="tech-pill">MySQL</span>
+                  <span class="tech-pill">Bootstrap</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/arumjenni"
+                    class="project-link warm"
+                    >🐙 GitHub</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /row -->
+
+        <!-- Empty state (hidden by default) -->
+        <div
+          id="emptyState"
+          class="text-center py-5"
+          style="display: none !important"
+        >
+          <p style="font-size: 2.5rem">🔍</p>
+          <p style="color: var(--text-muted); font-size: 0.95rem">
+            Belum ada proyek di kategori ini.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== CTA ============== -->
+    <section class="cta-section" style="padding-top: 0">
+      <div class="container reveal">
+        <div class="cta-card">
+          <p class="section-label warm">mau kerja sama?</p>
+          <h2 class="cta-title">
+            ada proyek yang<br /><span class="text-accent">menarik?</span>
+          </h2>
+          <p class="cta-desc">
+            aku terbuka buat kolaborasi atau diskusi santai — nggak harus formal
+            kok ☕
+          </p>
+          <div class="cta-buttons">
+            <a href="mailto:arumjenniv@gmail.com" class="btn-terra"
+              >📧 Hubungi Aku</a
+            >
+            <a href="index.html#about" class="btn-outline">Tentang Aku</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== FOOTER ============== -->
+    <footer class="footer-custom">
+      <div class="container">
+        <div class="row gy-3">
+          <div class="col-md-5">
+            <div class="footer-brand">Arum Jennivia Sari</div>
+            <p class="footer-desc">
+              Mahasiswi Teknologi Informasi UB yang percaya bahwa belajar dan
+              berkarya itu nggak ada batas usianya.
+            </p>
+          </div>
+          <div class="col-md-3">
+            <p
+              style="
+                font-weight: 700;
+                font-size: 0.85rem;
+                margin-bottom: 12px;
+                color: var(--text);
+              "
+            >
+              Navigasi
+            </p>
+            <div class="footer-links d-flex flex-column gap-2">
+              <a href="index.html">Home</a>
+              <a href="portfolio.html">Portfolio</a>
+              <a href="blog.html">Blog</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <p
+              style="
+                font-weight: 700;
+                font-size: 0.85rem;
+                margin-bottom: 12px;
+                color: var(--text);
+              "
+            >
+              Sosial Media
+            </p>
+            <div class="footer-links d-flex flex-column gap-2">
+              <a href="https://github.com/arumjenni" target="_blank">GitHub</a>
+              <a
+                href="https://www.linkedin.com/in/arum-jennivia-sari-101a16372/"
+                target="_blank"
+                >LinkedIn</a
+              >
+              <a href="https://www.instagram.com/djenniii_" target="_blank"
+                >Instagram</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2025 Arum Jennivia Sari. Dibuat dengan ☕ & 💻</span>
+          <span>Malang, East Java 🌿</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+      // Portfolio filter
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projectItems = document.querySelectorAll(
+        "#projectGrid > [data-filter-cat]",
+      );
+      const featuredProject = document.querySelector(
+        '[data-filter-cat="web"].blog-card-featured',
+      );
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+
+          // Featured project visibility
+          if (featuredProject) {
+            featuredProject.closest("section").style.display =
+              filter === "semua" || filter === "web" ? "" : "none";
+          }
+
+          let visible = 0;
+          projectItems.forEach((item) => {
+            const cat = item.dataset.filterCat;
+            const show = filter === "semua" || cat === filter;
+            item.style.display = show ? "" : "none";
+            if (show) visible++;
+          });
+
+          document.getElementById("emptyState").style.display =
+            visible === 0 ? "block" : "none";
+        });
+      });
+    </script>
+  </body>
+</html>

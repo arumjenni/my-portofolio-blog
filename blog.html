@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog — Arum Jennivia Sari</title>
+    <meta
+      name="description"
+      content="Cerita, catatan belajar, dan jurnal perjalanan dari Arum Jennivia Sari."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* Search bar */
+      .blog-search {
+        background: var(--bg-card);
+        border: 1.5px solid var(--border);
+        border-radius: 50px;
+        padding: 10px 22px;
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        color: var(--text);
+        width: 100%;
+        max-width: 360px;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        outline: none;
+      }
+
+      .blog-search:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(122, 158, 126, 0.15);
+      }
+
+      .blog-search::placeholder {
+        color: var(--text-light);
+      }
+
+      /* Category sidebar pill */
+      .sidebar-cat-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 14px;
+        border-radius: var(--radius-sm);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+        background: transparent;
+        width: 100%;
+        text-align: left;
+      }
+
+      .sidebar-cat-link:hover,
+      .sidebar-cat-link.active {
+        background: var(--bg-secondary);
+        color: var(--text);
+      }
+
+      .sidebar-cat-count {
+        background: var(--bg-secondary);
+        border-radius: 50px;
+        padding: 2px 8px;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      /* Sidebar card */
+      .sidebar-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 22px;
+        margin-bottom: 20px;
+      }
+
+      .sidebar-title {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+        color: var(--text);
+      }
+
+      /* No results */
+      #noResults {
+        display: none;
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      /* Tag cloud */
+      .tag-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tag-item {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        border-radius: 50px;
+        padding: 4px 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .tag-item:hover {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============== NAVBAR ============== -->
+    <nav class="navbar-custom">
+      <div
+        class="container d-flex align-items-center justify-content-between gap-3"
+      >
+        <a href="index.html" class="navbar-brand">
+          <span class="accent-g">J</span><span class="accent-w">. </span>Arum
+        </a>
+        <div class="d-none d-md-flex align-items-center gap-1">
+          <a href="index.html" class="nav-link-custom">Home</a>
+          <a href="portfolio.html" class="nav-link-custom">Portfolio</a>
+          <a href="blog.html" class="nav-link-custom active">Blog</a>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+          <button
+            class="navbar-toggler-custom d-md-none"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+      <div
+        class="container"
+        id="mobileMenu"
+        style="display: none; padding-top: 12px; padding-bottom: 12px"
+      >
+        <div class="d-flex flex-column gap-1">
+          <a href="index.html" class="nav-link-custom">Home</a>
+          <a href="portfolio.html" class="nav-link-custom">Portfolio</a>
+          <a href="blog.html" class="nav-link-custom active">Blog</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============== BLOG HERO ============== -->
+    <section class="blog-hero">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-label warm">tulisan & cerita</p>
+          <h1 class="page-hero-title">
+            blog-nya <span class="text-accent">Arum</span> 🌿
+          </h1>
+          <div class="divider-line center"></div>
+          <p class="page-hero-subtitle">
+            tempat aku nulis hal-hal yang biasanya cuma nyangkut di kepala. dari
+            catatan belajar, overthinking soal ngoding, sampai jurnal
+            jalan-jalan. santai aja ya bacanya ☕
+          </p>
+        </div>
+
+        <!-- Search -->
+        <div class="d-flex justify-content-center mt-4 reveal">
+          <input
+            class="blog-search"
+            type="text"
+            id="searchInput"
+            placeholder="🔍  Cari tulisan..."
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== CATEGORY TABS (mobile/main) ============== -->
+    <div class="container reveal" style="margin-bottom: 0">
+      <div class="category-tabs">
+        <button class="cat-btn active" data-cat="semua">📚 Semua</button>
+        <button class="cat-btn" data-cat="belajar">🌱 Belajar</button>
+        <button class="cat-btn" data-cat="cerita">☕ Cerita</button>
+        <button class="cat-btn" data-cat="pengalaman">💡 Pengalaman</button>
+        <button class="cat-btn" data-cat="traveling">✈️ Traveling</button>
+      </div>
+    </div>
+
+    <!-- ============== MAIN CONTENT + SIDEBAR ============== -->
+    <section style="padding: 0 0 100px">
+      <div class="container">
+        <div class="row g-4">
+          <!-- ===== BLOG GRID ===== -->
+          <div class="col-lg-8">
+            <!-- Featured Post -->
+            <div id="featuredPost" class="mb-4 reveal">
+              <div
+                class="blog-card-featured blog-card"
+                data-cat="traveling"
+                style="cursor: pointer"
+                onclick="
+                  openPost(
+                    'traveling',
+                    'Solo Trip ke Jogja: Takut, tapi Worth It Banget',
+                    '20 Mei 2025',
+                    '8 menit baca',
+                    `<h2>Hari pertama: keputusan impulsif</h2>
+                  <p>Semuanya berawal dari malam ketika aku scroll Tiktok. Lewat di fyp, destinasi Jogja, dan dalam hitungan menit aku udah booking tiket bus. Impulsif? Iya. Menyesal? Nggak sama sekali.</p>
+                  <p>Aku berangkat sendiri dengan satu ransel kecil dan rasa deg-degan yang nggak bisa dijelaskan. Ini bukan soal Jogja-nya aja — ini soal pertama kalinya aku berani pergi jauh tanpa siapapun.</p>
+                  <h2>Jogja di malam hari</h2>
+                  <p>Jalanan ramai tapi tenang dan penuh keistimewaan (katanya). Malioboro tempat yang sering orang ingin kunjungi, akhirnya aku berada di sana. Rasanya kayak — <strong>demi apapun, seneng banget.</strong></p>
+                  <p>Ada momen di mana saat berjalan, langkahku terhenti di depan penjual sate. Dan untuk pertama kalinya aku merasa nyaman dengan orang-orang disana. Ramah, murah senyum dan satenya yang ga kalah penting, enak banget!</p>
+                  <h2>Yang aku bawa pulang</h2>
+                  <p>Bukan oleh-oleh. Bukan foto instagrammable. Tapi keberanian kecil: bahwa aku bisa, dan aku baik-baik aja sendirian. Itu lebih dari cukup. 👣🛣️</p>`,
+                  )
+                "
+              >
+                <div
+                  class="blog-thumb"
+                  style="
+                    background: linear-gradient(135deg, #dce8f5, #2d5fa633);
+                    font-size: 3.5rem;
+                    min-height: 220px;
+                  "
+                >
+                  👣🛣️
+                  <span
+                    class="cat-badge traveling"
+                    style="top: 14px; right: 14px"
+                    >Featured · Traveling</span
+                  >
+                </div>
+                <div class="blog-body" style="padding: 28px 32px">
+                  <div class="blog-meta">
+                    <span>20 Mei 2025</span>
+                    <span class="dot">·</span>
+                    <span>8 menit baca</span>
+                    <span class="dot">·</span>
+                    <span>✈️ Traveling</span>
+                  </div>
+                  <h2 class="blog-title" style="font-size: 1.5rem">
+                    Solo Trip ke Jogja: Takut, tapi Worth It Banget
+                  </h2>
+                  <p class="blog-excerpt" style="-webkit-line-clamp: 4">
+                    Pertama kali pergi sendirian ke tempat yang belum pernah
+                    dikunjungi itu rasanya campur aduk. Takut, excited, tapi
+                    justru dari sana aku nemu ketenangan yang nggak pernah aku
+                    rasain sebelumnya. Ini ceritanya.
+                  </p>
+                  <span class="blog-read-more" style="color: #2d5fa6"
+                    >Baca selengkapnya <span>→</span></span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="row g-4" id="blogGrid">
+              <!-- Post 1 -->
+              <div class="col-sm-6 reveal reveal-delay-1" data-cat="belajar">
+                <div
+                  class="blog-card"
+                  data-cat="belajar"
+                  onclick="
+                    openPost(
+                      'belajar',
+                      'Gara-gara proyek berantakan, akhirnya tunduk sama GIT',
+                      '3 Jun 2025',
+                      '5 menit baca',
+                      `<h2>Pengakuan dosa</h2>
+                    <p>Aku baru belajar Git di perkuliahan. Padahal udah tau dari SMK. Alasannya? Takut terminal. Keliatan keren tapi aku nggak ngerti apa yang ditulis di sana.</p>
+                    <p>Sampai suatu hari, <strong>proyekku berantakan</strong>. File tugas kuliah yang salah kuhapus, backup nggak ada, deadline malem ini. Itulah momen saat aku akhirnya membuka tutorial Git dengan serius.</p>
+                    <h2>Yang aku pelajari</h2>
+                    <p>Git itu sebenarnya bukan tentang terminal yang keren. Ini tentang <strong>ketenangan pikiran</strong>. Kamu bisa coba-coba sepuasnya tanpa takut ngerusak yang sudah ada. Branch adalah tempat aman untuk eksperimen.</p>
+                    <p>Sekarang setiap kali mulai proyek baru, hal pertama yang aku lakuin: <code>git init</code>. Kebiasaan sederhana yang udah menyelamatkan aku. 🌿</p>`,
+                    )
+                  "
+                >
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(135deg, #e4edf7, #1b3a6b22);
+                    "
+                  >
+                    🌱
+                    <span class="cat-badge belajar">Belajar</span>
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span>3 Jun 2025</span><span class="dot">·</span
+                      ><span>5 mnt</span>
+                    </div>
+                    <h3 class="blog-title">
+                      Gara-gara proyek berantakan, akhirnya tunduk sama GIT
+                    </h3>
+                    <p class="blog-excerpt">
+                      Aku takut terminal. Tapi suatu hari proyekku berantakan
+                      gara-gara nggak pakai version control...
+                    </p>
+                    <span class="blog-read-more">Baca <span>→</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Post 2 -->
+              <div class="col-sm-6 reveal reveal-delay-2" data-cat="cerita">
+                <div
+                  class="blog-card"
+                  data-cat="cerita"
+                  onclick="
+                    openPost(
+                      'cerita',
+                      'Tiduran Sambil Ngoding: Ritual Malam yang Nggak Pernah Aku Tinggalin',
+                      '10 Mei 2025',
+                      '4 menit baca',
+                      `<h2>Mulai dari jam 9 malam</h2>
+                    <p>Ada sesuatu yang ajaib dari kasur + laptop + playlist viera di malam hari. Otakku yang seharian penuh noise tiba-tiba jadi jernih. Fokus muncul tanpa dipaksa.</p>
+                    <p>Beberapa orang bilang ini kebiasaan buruk. Tiduran sambil ngoding, posisi laptop di kasur. Mungkin benar. Tapi ada trade-off yang aku terima dengan sadar: di jam-jam itulah aku paling produktif.</p>
+                    <h2>Kenapa viera?</h2>
+                    <p>Bagiku, lagu galau mereka itu kontradiktif yang indah: mereka bercerita tentang kesedihan, tapi aransemennya justru memeluk dan bikin tenang. <strong>Tenang dan enjoy</strong></p>
+                    <p>Ritual ini bukan soal musiknya. Ini soal punya waktu yang aku labeli khusus untuk diri sendiri — untuk berpikir, membangun, menciptakan. Dan itu mahal nilainya. 🛏️</p>`,
+                    )
+                  "
+                >
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(135deg, #f5ece0, #8b5e3c33);
+                    "
+                  >
+                    🛏️
+                    <span class="cat-badge cerita">Cerita</span>
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span>10 Mei 2025</span><span class="dot">·</span
+                      ><span>4 mnt</span>
+                    </div>
+                    <h3 class="blog-title">
+                      Tiduran Sambil Ngoding: Ritual Malam yang Nggak Pernah Aku
+                      Tinggalin
+                    </h3>
+                    <p class="blog-excerpt">
+                      Kasur, laptop, dan playlist viera. Ada yang bilang ini
+                      kebiasaan buruk, tapi...
+                    </p>
+                    <span class="blog-read-more">Baca <span>→</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Post 3 -->
+              <!-- <div class="col-sm-6 reveal reveal-delay-1" data-cat="pengalaman">
+              <div class="blog-card" data-cat="pengalaman"
+                   onclick="openPost('pengalaman','Magang 3 Bulan: Ekspektasi vs Realita','1 Mei 2025','7 menit baca',
+                   `<h2>Yang aku bayangkan sebelumnya</h2>
+                    <p>Aku bayangin magang itu kayak di film — proyek keren, mentor yang inspiratif, dan pulang dengan portofolio yang meledak. Kenyataannya? Minggu pertama hampir semuanya diisi dengan setup environment dan baca dokumentasi.</p>
+                    <h2>Yang benar-benar aku pelajari</h2>
+                    <p>Magang mengajariku bahwa <strong>soft skill sama pentingnya dengan hard skill</strong>. Cara bertanya yang benar, cara menyampaikan progress, cara acknowledge kesalahan tanpa drama — semua itu jauh lebih berharga dari framework apapun.</p>
+                    <p>Ada satu senior yang bilang sesuatu yang nggak aku lupa: <em>"Kamu boleh nggak tau. Tapi kamu nggak boleh nggak mau tau."</em> Itu jadi mantra kerjaku sampai sekarang. 💡</p>
+                    <h2>Worth it nggak?</h2>
+                    <p>Banget. Tapi bukan karena sertifikatnya. Tapi karena aku jadi tau cara kerja dunia nyata — yang jauh lebih messy, lebih manusiawi, dan lebih menarik dari yang diajarkan di kelas.</p>`)">
+                <div class="blog-thumb" style="background:linear-gradient(135deg,#ddedf2,#4A7B8C33);">
+                  💡
+                  <span class="cat-badge pengalaman">Pengalaman</span>
+                </div>
+                <div class="blog-body">
+                  <div class="blog-meta"><span>1 Mei 2025</span><span class="dot">·</span><span>7 mnt</span></div>
+                  <h3 class="blog-title">Magang 3 Bulan: Ekspektasi vs Realita yang Bikin Aku Tumbuh</h3>
+                  <p class="blog-excerpt">
+                    Bayangan magang kayak di film. Kenyataannya? Minggu pertama hampir semua diisi baca dokumentasi...
+                  </p>
+                  <span class="blog-read-more">Baca <span>→</span></span>
+                </div>
+              </div>
+            </div> -->
+
+              <!-- Post 4 -->
+              <div class="col-sm-6 reveal reveal-delay-2" data-cat="belajar">
+                <div
+                  class="blog-card"
+                  data-cat="belajar"
+                  onclick="
+                    openPost(
+                      'belajar',
+                      'Memahami Aljabar Linear dengan Cara yang Akhirnya Aku Pahami',
+                      '22 Mei 2026',
+                      '6 menit baca',
+                      `<h2>Sebelum aku 'ngerti'</h2>
+                    <p>Selama dua tahun, aku nggak ada mapel matematika. Akhirnya sekarang aku bergelud dengan pelajaran tersebut. Semester 2 ini membuatku mulai memahami konsep dasar aljabar linear.</p>
+                    <h2>Mental pasrah yang mengubah segalanya</h2>
+                    <p>Kuncinya adalah memahami <strong>rumus</strong>. Determinan yang cuma bisa aku pahami, selanjutnya harus lebih push untuk  belajar materi-materi yang lain.</p>
+                    <p>Cara terbaik yang aku temukan untuk belajar ini: buka youtube, search materi yang mau dipelajari, dan coba latihan soal dengan prediksi jawaban sebelum liat kunci jawabannya. <strong>Prediksi, bukan coba-coba.</strong></p>
+                    <h2>Resources favorit</h2>
+                    <p>Baamboozle. Game ini mengajak pemain memecahkan misteri, melewati labirin, atau menyelesaikan kuis seru tentang operasi dan invers matriks. Coba deh! 🌿</p>`,
+                    )
+                  "
+                >
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(135deg, #e4edf7, #1b3a6b1a);
+                    "
+                  >
+                    🎯
+                    <span class="cat-badge belajar">Belajar</span>
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span>22 Mei 2026</span><span class="dot">·</span
+                      ><span>6 mnt</span>
+                    </div>
+                    <h3 class="blog-title">
+                      Memahami Aljabar Linear dengan Cara yang Akhirnya Aku
+                      Pahami
+                    </h3>
+                    <p class="blog-excerpt">
+                      Setelah dua tahun, aku nggak ada mapel matematika. Sampai
+                      akhirnya aku nemu mental pasrah yang mengubah segalanya...
+                    </p>
+                    <span class="blog-read-more">Baca <span>→</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Post 5 -->
+              <div class="col-sm-6 reveal reveal-delay-3" data-cat="traveling">
+                <div
+                  class="blog-card"
+                  data-cat="traveling"
+                  onclick="
+                    openPost(
+                      'traveling',
+                      'Ekspektasi bukan Realita: Bukan Malang yang Aku Bayangkan',
+                      '8 Agt 2025',
+                      '5 menit baca',
+                      `<h2>Ekspektasi Malang</h2>
+                    <p>Aku kira Malang itu selalu sepi, tenang, dan penuh vibe syahdu yang dingin. Kayutangan menyadarkanku bahwa Malang itu luas banget — dan setiap sudutnya punya kepribadian sendiri.</p>
+                    <p>Kayuatangan itu ramai, komersial, dan penuh hiruk-pikuk kota. Bukan salah - tapi bukan itu yang aku cari. Aku malah lebih suka duduk di warung kopi pinggir jalan legendaris dibanding di kafe-kafe mahal modern</p>
+                    <h2>Yang tersimpan dari Malang</h2>
+                    <p>Duduk di sudut kota jam 7 malam, dengan jaket dan angin malam di Malang yang dingin. Dan itu yang paling aku ingat dari perjalanan itu — bukan tempat manapun yang masuk itinerary. ✈️</p>`,
+                    )
+                  "
+                >
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(135deg, #dce8f5, #2d5fa625);
+                    "
+                  >
+                    🏖️
+                    <span class="cat-badge traveling">Traveling</span>
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span>8 Agt 2025</span><span class="dot">·</span
+                      ><span>5 mnt</span>
+                    </div>
+                    <h3 class="blog-title">
+                      Ekspektasi bukan Realita: Bukan Malang yang Aku Bayangkan
+                    </h3>
+                    <p class="blog-excerpt">
+                      Aku kira Malang itu selalu sepi dan tenang. Kayutangan
+                      menyadarkanku bahwa Malang itu luas banget...
+                    </p>
+                    <span class="blog-read-more">Baca <span>→</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Post 6 -->
+              <div class="col-sm-6 reveal reveal-delay-4" data-cat="cerita">
+                <div
+                  class="blog-card"
+                  data-cat="cerita"
+                  onclick="
+                    openPost(
+                      'cerita',
+                      'Hari-hari Tanpa Medsos: 7 Hari Detoks Digital',
+                      '15 Mar 2025',
+                      '6 menit baca',
+                      `<h2>Kenapa aku coba</h2>
+                    <p>Bukan karena tren atau challenge apapun. Aku just mulai sadar bahwa setiap kali bangun pagi, hal pertama yang aku lakuin adalah buka Tiktok. Dan entah kenapa itu bikin aku anxious.</p>
+                    <h2>Hari 1-3: Susah banget</h2>
+                    <p>Tangan refleks buka HP dan nyari ikon Tiktok yang nggak ada. Aku isi waktu itu dengan baca buku. Terasa aneh. Terasa lambat. Tapi lama-lama, aku mulai suka keheningannya.</p>
+                    <h2>Hari 4-7: Sesuatu berubah</h2>
+                    <p>Aku tidur lebih cepat. Bangun lebih segar. Dan yang paling mengejutkan — aku lebih banyak punya ide untuk nulis dan ngoding. Otak yang nggak dibombardir informasi terus-menerus ternyata bisa berpikir lebih kreatif.</p>
+                    <p>Sekarang aku masih pakai medsos, tapi dengan jadwal. Bukan setiap kali ada momen kosong. Dan rasanya jauh lebih sehat. 📱</p>`,
+                    )
+                  "
+                >
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(135deg, #f5ece0, #8b5e3c25);
+                    "
+                  >
+                    📵
+                    <span class="cat-badge cerita">Cerita</span>
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span>15 Mar 2025</span><span class="dot">·</span
+                      ><span>6 mnt</span>
+                    </div>
+                    <h3 class="blog-title">
+                      Hari-hari Tanpa Medsos: 7 Hari Detoks Digital
+                    </h3>
+                    <p class="blog-excerpt">
+                      Setiap pagi hal pertama yang kulakukan adalah buka Tiktok.
+                      Dan itu mulai bikin aku anxious...
+                    </p>
+                    <span class="blog-read-more">Baca <span>→</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Post 7 -->
+              <div class="col-sm-6 reveal reveal-delay-1" data-cat="pengalaman">
+                <div
+                  class="blog-card"
+                  data-cat="pengalaman"
+                  onclick="
+                    openPost(
+                      'pengalaman',
+                      'Pertama Kali Presentasi di Depan Guru & Panik Luar Biasa',
+                      '2 Mar 2025',
+                      '4 menit baca',
+                      `<h2>H-1 malam: nggak bisa tidur</h2>
+                    <p>Slide sudah jadi. Demo sudah dicoba berkali-kali. Tapi tetap aja jantungnya berdegup kencang. Ini pertama kali aku presentasi proyek(first Project) di depan guru yang terkenal 'killer' di sekolah.</p>
+                    <h2>Yang terjadi saat itu</h2>
+                    <p>5 menit pertama, suaraku gemetar. Aku tau semua orang bisa dengar. Tapi entah kenapa, setelah pertanyaan pertama dari guru — dan aku bisa jawab — sesuatu klik. Aku langsung lebih tenang.</p>
+                    <p><strong>Ternyata panik itu paling keras sebelum mulai.</strong> Begitu kamu mulai bicara dan otak kamu masuk ke mode 'kerja', anxiety itu jadi latar belakang.</p>
+                    <h2>Pelajaran</h2>
+                    <p>Bukan soal tidak grogi. Tapi soal tetap bergerak meski grogi. Dan itu skill yang bisa dilatih — satu presentasi demi satu presentasi. 💡</p>`,
+                    )
+                  "
+                >
+                  <div
+                    class="blog-thumb"
+                    style="
+                      background: linear-gradient(135deg, #ddedf2, #4a7b8c25);
+                    "
+                  >
+                    🎤
+                    <span class="cat-badge pengalaman">Pengalaman</span>
+                  </div>
+                  <div class="blog-body">
+                    <div class="blog-meta">
+                      <span>2 Mar 2025</span><span class="dot">·</span
+                      ><span>4 mnt</span>
+                    </div>
+                    <h3 class="blog-title">
+                      Pertama Kali Presentasi di Depan Guru & Panik Luar Biasa
+                    </h3>
+                    <p class="blog-excerpt">
+                      5 menit pertama suaraku gemetar. Sampai pertanyaan pertama
+                      dari dosen yang mengubah segalanya...
+                    </p>
+                    <span class="blog-read-more">Baca <span>→</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- /blogGrid -->
+
+            <!-- No results -->
+            <div id="noResults">
+              <p style="font-size: 2.5rem">😶</p>
+              <p style="color: var(--text-muted)">
+                Belum ada tulisan di kategori ini.
+              </p>
+              <button
+                class="btn-outline"
+                style="margin-top: 14px"
+                onclick="resetFilter()"
+              >
+                Lihat semua tulisan
+              </button>
+            </div>
+          </div>
+          <!-- /col-lg-8 -->
+
+          <!-- ===== SIDEBAR ===== -->
+          <div class="col-lg-4">
+            <div style="position: sticky; top: 90px">
+              <!-- Categories -->
+              <div class="sidebar-card reveal">
+                <div class="sidebar-title">📂 Kategori</div>
+                <div class="d-flex flex-column gap-1">
+                  <button
+                    class="sidebar-cat-link active"
+                    onclick="filterByCat('semua', this)"
+                  >
+                    📚 Semua tulisan
+                    <span class="sidebar-cat-count">7</span>
+                  </button>
+                  <button
+                    class="sidebar-cat-link"
+                    onclick="filterByCat('belajar', this)"
+                  >
+                    🌱 Belajar
+                    <span class="sidebar-cat-count">2</span>
+                  </button>
+                  <button
+                    class="sidebar-cat-link"
+                    onclick="filterByCat('cerita', this)"
+                  >
+                    ☕ Cerita
+                    <span class="sidebar-cat-count">2</span>
+                  </button>
+                  <button
+                    class="sidebar-cat-link"
+                    onclick="filterByCat('pengalaman', this)"
+                  >
+                    💡 Pengalaman
+                    <span class="sidebar-cat-count">1</span>
+                  </button>
+                  <button
+                    class="sidebar-cat-link"
+                    onclick="filterByCat('traveling', this)"
+                  >
+                    ✈️ Traveling
+                    <span class="sidebar-cat-count">2</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tags -->
+              <div class="sidebar-card reveal">
+                <div class="sidebar-title">🏷️ Tags</div>
+                <div class="tag-cloud">
+                  <span class="tag-item" onclick="searchTag('git')">git</span>
+                  <span class="tag-item" onclick="searchTag('css')">css</span>
+                  <span class="tag-item" onclick="searchTag('aljabar')"
+                    >aljabar</span
+                  >
+                  <span class="tag-item" onclick="searchTag('jogja')"
+                    >jogja</span
+                  >
+                  <!-- <span class="tag-item" onclick="searchTag('magang')"
+                    >magang</span
+                  > -->
+                  <span class="tag-item" onclick="searchTag('kasur')"
+                    >kasur</span
+                  >
+                  <span class="tag-item" onclick="searchTag('malang')"
+                    >malang</span
+                  >
+                  <span class="tag-item" onclick="searchTag('medsos')"
+                    >medsos</span
+                  >
+                  <span class="tag-item" onclick="searchTag('presentasi')"
+                    >presentasi</span
+                  >
+                  <span class="tag-item" onclick="searchTag('viera')"
+                    >viera</span
+                  >
+                </div>
+              </div>
+
+              <!-- About mini -->
+              <div class="sidebar-card reveal">
+                <div class="sidebar-title">👋 tentang penulis</div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div
+                    style="
+                      width: 52px;
+                      height: 52px;
+                      border-radius: 50%;
+                      background: var(--bg-secondary);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 1.6rem;
+                      border: 2px solid var(--border);
+                    "
+                  >
+                    🧑‍💻
+                  </div>
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.95rem">
+                      Arum Jennivia Sari
+                    </div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted)">
+                      Malang · UB TI 💙
+                    </div>
+                  </div>
+                </div>
+                <p
+                  style="
+                    font-size: 0.84rem;
+                    color: var(--text-muted);
+                    line-height: 1.65;
+                    margin-bottom: 14px;
+                  "
+                >
+                  mahasiswi Teknologi Informasi UB yang nulis kalau ada yang mau
+                  diceritain. sebelumnya SMK RPL, PHP sama CI favoritnya. masih
+                  terus belajar, masih sering salah, tapi tetep jalan.
+                </p>
+                <a
+                  href="index.html#about"
+                  class="btn-sage"
+                  style="width: 100%; justify-content: center"
+                >
+                  kenalan lebih jauh →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== POST MODAL ============== -->
+    <div
+      class="post-modal-overlay"
+      id="postModal"
+      onclick="closePostOnOverlay(event)"
+    >
+      <div class="post-modal">
+        <button
+          class="post-modal-close"
+          onclick="closePost()"
+          aria-label="Tutup"
+        >
+          ✕
+        </button>
+
+        <div id="postModalMeta" style="margin-bottom: 20px">
+          <span
+            id="postModalBadge"
+            class="cat-badge"
+            style="
+              display: inline-block;
+              margin-bottom: 12px;
+              font-size: 0.75rem;
+            "
+          ></span>
+          <h1
+            id="postModalTitle"
+            style="
+              font-family: var(--font-display);
+              font-size: clamp(1.5rem, 3vw, 2rem);
+              font-weight: 900;
+              margin-bottom: 10px;
+              line-height: 1.25;
+            "
+          ></h1>
+          <div
+            id="postModalInfo"
+            style="
+              font-size: 0.8rem;
+              color: var(--text-light);
+              display: flex;
+              gap: 10px;
+              flex-wrap: wrap;
+            "
+          ></div>
+          <div class="divider-line" style="margin-top: 16px"></div>
+        </div>
+
+        <div class="post-content" id="postModalContent"></div>
+
+        <div
+          style="
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+          "
+        >
+          <span style="font-size: 0.82rem; color: var(--text-light)">
+            Terima kasih udah baca! 💛
+          </span>
+          <button
+            onclick="closePost()"
+            class="btn-outline"
+            style="padding: 7px 20px; font-size: 0.82rem"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== FOOTER ============== -->
+    <footer class="footer-custom">
+      <div class="container">
+        <div class="row gy-3">
+          <div class="col-md-5">
+            <div class="footer-brand">Arum Jennivia</div>
+            <p class="footer-desc">
+              Mahasiswi TI UB yang percaya bahwa belajar dan berkarya itu nggak
+              ada batas usianya.
+            </p>
+          </div>
+          <div class="col-md-3">
+            <p
+              style="
+                font-weight: 700;
+                font-size: 0.85rem;
+                margin-bottom: 12px;
+                color: var(--text);
+              "
+            >
+              Navigasi
+            </p>
+            <div class="footer-links d-flex flex-column gap-2">
+              <a href="index.html">Home</a>
+              <a href="portfolio.html">Portfolio</a>
+              <a href="blog.html">Blog</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <p
+              style="
+                font-weight: 700;
+                font-size: 0.85rem;
+                margin-bottom: 12px;
+                color: var(--text);
+              "
+            >
+              Sosial Media
+            </p>
+            <div class="footer-links d-flex flex-column gap-2">
+              <a href="https://github.com/arumjenni">GitHub</a>
+              <a
+                href="https://www.linkedin.com/in/arum-jennivia-sari-101a16372/"
+                >LinkedIn</a
+              >
+              <a href="https://www.instagram.com/djenniii_">Instagram</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2025 Arum Jennivia Sari. Dibuat dengan 🛏️ & 💻</span>
+          <span>Malang, East Java · UB TI 🌿</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+      // ====== Blog Filter ======
+      const catBtns = document.querySelectorAll(".cat-btn");
+      const blogItems = document.querySelectorAll("#blogGrid > [data-cat]");
+      const featuredEl = document.getElementById("featuredPost");
+      const noResults = document.getElementById("noResults");
+      const searchInput = document.getElementById("searchInput");
+
+      function filterBlog(cat) {
+        // Update tabs
+        catBtns.forEach((b) => {
+          b.classList.toggle("active", b.dataset.cat === cat);
+        });
+        // Update sidebar
+        document
+          .querySelectorAll(".sidebar-cat-link")
+          .forEach((b) => b.classList.remove("active"));
+
+        // Featured post visibility
+        if (featuredEl) {
+          featuredEl.style.display =
+            cat === "semua" || cat === "traveling" ? "" : "none";
+        }
+
+        let visible = 0;
+        blogItems.forEach((item) => {
+          const show = cat === "semua" || item.dataset.cat === cat;
+          item.style.display = show ? "" : "none";
+          if (show) visible++;
+        });
+
+        noResults.style.display = visible === 0 ? "block" : "none";
+      }
+
+      function filterByCat(cat, sidebarBtn) {
+        filterBlog(cat);
+        document
+          .querySelectorAll(".sidebar-cat-link")
+          .forEach((b) => b.classList.remove("active"));
+        if (sidebarBtn) sidebarBtn.classList.add("active");
+        searchInput.value = "";
+      }
+
+      function resetFilter() {
+        filterBlog("semua");
+        searchInput.value = "";
+      }
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBlog(btn.dataset.cat);
+          searchInput.value = "";
+        });
+      });
+
+      // ====== Search ======
+      searchInput.addEventListener("input", function () {
+        const q = this.value.toLowerCase().trim();
+        if (!q) {
+          filterBlog("semua");
+          return;
+        }
+
+        // Show all first
+        if (featuredEl) featuredEl.style.display = "";
+        catBtns.forEach((b) => b.classList.remove("active"));
+
+        let visible = 0;
+        blogItems.forEach((item) => {
+          const title =
+            item.querySelector(".blog-title")?.textContent?.toLowerCase() || "";
+          const excerpt =
+            item.querySelector(".blog-excerpt")?.textContent?.toLowerCase() ||
+            "";
+          const show = title.includes(q) || excerpt.includes(q);
+          item.style.display = show ? "" : "none";
+          if (show) visible++;
+        });
+
+        // Featured post search
+        if (featuredEl) {
+          const ftitle =
+            featuredEl
+              .querySelector(".blog-title")
+              ?.textContent?.toLowerCase() || "";
+          const fexcerpt =
+            featuredEl
+              .querySelector(".blog-excerpt")
+              ?.textContent?.toLowerCase() || "";
+          featuredEl.style.display =
+            ftitle.includes(q) || fexcerpt.includes(q) ? "" : "none";
+        }
+
+        noResults.style.display = visible === 0 ? "block" : "none";
+      });
+
+      function searchTag(tag) {
+        searchInput.value = tag;
+        searchInput.dispatchEvent(new Event("input"));
+        searchInput.focus();
+      }
+
+      // ====== Post Modal ======
+      const catColors = {
+        belajar: "var(--accent)",
+        cerita: "var(--warm)",
+        pengalaman: "#4A7B8C",
+        traveling: "#2D5FA6",
+      };
+
+      function openPost(cat, title, date, readTime, content) {
+        const modal = document.getElementById("postModal");
+        document.getElementById("postModalTitle").textContent = title;
+        document.getElementById("postModalInfo").innerHTML =
+          `<span>${date}</span><span>·</span><span>${readTime}</span>`;
+
+        const badge = document.getElementById("postModalBadge");
+        badge.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+        badge.className = "cat-badge " + cat;
+
+        document.getElementById("postModalContent").innerHTML = content;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closePost() {
+        document.getElementById("postModal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function closePostOnOverlay(e) {
+        if (e.target === document.getElementById("postModal")) closePost();
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closePost();
+      });
+    </script>
+  </body>
+</html>

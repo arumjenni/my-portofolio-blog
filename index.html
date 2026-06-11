@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arum Jennivia Sari — Home</title>
+    <meta
+      name="description"
+      content="Halo! Aku Arum — developer pemula dari UB Teknik Informatika yang suka eksplorasi."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============== NAVBAR ============== -->
+    <nav class="navbar-custom">
+      <div
+        class="container d-flex align-items-center justify-content-between gap-3"
+      >
+        <a href="index.html" class="navbar-brand">
+          <span class="accent-g">J</span><span class="accent-w">. </span>Arum
+        </a>
+
+        <!-- Desktop nav -->
+        <div class="d-none d-md-flex align-items-center gap-1">
+          <a href="index.html" class="nav-link-custom active">Home</a>
+          <a href="portfolio.html" class="nav-link-custom">Portfolio</a>
+          <a href="blog.html" class="nav-link-custom">Blog</a>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle dark mode"
+          >
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+          <!-- Mobile hamburger -->
+          <button
+            class="navbar-toggler-custom d-md-none"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div
+        class="container"
+        id="mobileMenu"
+        style="display: none; padding-top: 12px; padding-bottom: 12px"
+      >
+        <div class="d-flex flex-column gap-1">
+          <a href="index.html" class="nav-link-custom active">Home</a>
+          <a href="portfolio.html" class="nav-link-custom">Portfolio</a>
+          <a href="blog.html" class="nav-link-custom">Blog</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============== HERO ============== -->
+    <section class="hero-section">
+      <div class="hero-bg-deco">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="row align-items-center gy-4">
+          <div class="col-md-7">
+            <p class="hero-greeting reveal">halo, perkenalkan👋 aku</p>
+            <h1 class="hero-name reveal reveal-delay-1">
+              Arum<br />
+              <span class="word-sage">Jennivia</span>
+              <span class="word-terra">Sari</span>
+            </h1>
+            <p class="hero-tagline reveal reveal-delay-2">
+              Mahasiswi Teknologi Informasi Universitas Brawijaya, perjalananku
+              di dunia IT dimulai sejak SMK jurusan RPL, di mana aku jatuh cinta
+              dengan PHP dan CodeIgniter. Suka bangun sesuatu dari nol, nulis
+              kalau lagi ada yang mau diceritain, dan kadang overthinking soal
+              database yang ga pernah ga error. 💙
+            </p>
+            <div class="hero-actions reveal reveal-delay-3">
+              <a href="portfolio.html" class="btn-sage">Lihat Karyaku →</a>
+              <a href="blog.html" class="btn-outline">Baca Blog</a>
+            </div>
+          </div>
+          <div class="col-md-5 text-center reveal reveal-delay-2">
+            <!-- Kita tambahkan class baru "custom-avatar" untuk mengatur animasinya di CSS -->
+            <div class="hero-avatar custom-avatar">
+              <img src="assets/foto-profile.jpeg" alt="Arum Jennivia Sari" />
+            </div>
+
+            <p
+              style="
+                font-size: 0.75rem;
+                color: var(--text-light);
+                margin-top: 20px;
+              "
+            >
+              Welcome to my journal! ✨
+            </p>
+          </div>
+
+          <!-- <div class="col-md-5 text-center reveal reveal-delay-2">
+            <div class="hero-avatar">🧑‍💻</div>
+            <p
+              style="
+                font-size: 0.75rem;
+                color: var(--text-light);
+                margin-top: 10px;
+              "
+            >
+              Ganti dengan foto kamu ya! 😊
+            </p>
+          </div> -->
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint">
+        <span>scroll</span>
+        <span style="font-size: 1.1rem">↓</span>
+      </div>
+    </section>
+
+    <!-- ============== ABOUT ============== -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="row gy-4 align-items-start">
+          <div class="col-lg-5 reveal">
+            <p class="section-label">tentang aku</p>
+            <h2
+              style="
+                font-size: clamp(1.8rem, 4vw, 2.8rem);
+                font-weight: 900;
+                margin-bottom: 16px;
+              "
+            >
+              sleep by day,<br /><span class="text-warm">code by night.</span>
+            </h2>
+            <div class="divider-line"></div>
+            <p
+              style="
+                color: var(--text-muted);
+                line-height: 1.8;
+                margin-bottom: 16px;
+              "
+            >
+              Dari SMK jurusan RPL, aku udah diajarin cara mikir kayak
+              programmer. Jadi waktu masuk kuliah di UB, beberapa hal udah nggak
+              asing — tapi tetap banyak banget yang masih harus dipelajari.
+            </p>
+            <p style="color: var(--text-muted); line-height: 1.8">
+              PHP sama CodeIgniter jadi andalanku buat bikin proyek — mulai dari
+              aplikasi penjadwalan, e-voting, sampai e-commerce. Sekarang lagi
+              perlahan eksplorasi hal-hal baru. Blog ini semacam catatan
+              harianku yang aku sengaja dipublikasi. 😅
+            </p>
+            <div style="margin-top: 28px">
+              <a
+                href="portfolio.html"
+                class="btn-sage"
+                style="margin-right: 10px"
+                >Lihat Portfolio</a
+              >
+              <a href="blog.html" class="btn-terra">Baca Blog</a>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal reveal-delay-1">
+            <div class="about-card mb-3">
+              <p class="section-label">Skills & Tools</p>
+              <div style="margin-top: 14px">
+                <span class="skill-tag">HTML</span>
+                <span class="skill-tag">CSS</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Bootstrap</span>
+                <span class="skill-tag">PHP</span>
+                <span class="skill-tag">CodeIgniter</span>
+                <span class="skill-tag">MySQL</span>
+                <span class="skill-tag">Git</span>
+                <span class="skill-tag">Figma</span>
+                <span class="skill-tag">VS Code</span>
+                <span class="skill-tag">Overthingking 🙃</span>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-4">
+                <div class="about-card text-center">
+                  <div class="stat-number">3+</div>
+                  <div class="stat-label">Proyek</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="about-card text-center">
+                  <div class="stat-number" style="color: var(--warm)">7</div>
+                  <div class="stat-label">Artikel</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="about-card text-center">
+                  <div class="stat-number" style="color: #4a7b8c">2+</div>
+                  <div class="stat-label">Tahun</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== LATEST POSTS PREVIEW ============== -->
+    <section style="padding: 0 0 100px" id="latest">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <p class="section-label warm">tulisan terbaru</p>
+          <h2 style="font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 900">
+            Cerita dari hasil Overthingkingku 📖
+          </h2>
+          <div class="divider-line center"></div>
+          <p
+            style="
+              color: var(--text-muted);
+              max-width: 460px;
+              margin: 0 auto;
+              font-size: 0.95rem;
+            "
+          >
+            catatan belajar, curhatan, dan cerita perjalanan — ditulis apa
+            adanya.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Post 1 -->
+          <div class="col-md-4 reveal reveal-delay-1">
+            <div
+              class="blog-card"
+              data-cat="belajar"
+              onclick="window.location = 'blog.html'"
+            >
+              <div
+                class="blog-thumb"
+                style="background: linear-gradient(135deg, #e4edf7, #b8cfea)"
+              >
+                🌱
+                <span class="cat-badge belajar">Belajar</span>
+              </div>
+              <div class="blog-body">
+                <div class="blog-meta">
+                  <span>3 Jun 2025</span>
+                  <span class="dot">·</span>
+                  <span>5 menit baca</span>
+                </div>
+                <h3 class="blog-title">
+                  Gara-gara Proyek Berantakan, Akhirnya Tunduk Sama Git
+                </h3>
+                <p class="blog-excerpt">
+                  Jujur aja, dulu aku ga minat sama yang namanya terminal. Tapi
+                  sebuah 'tragedi' proyek hancur mengubah segalanya. Git
+                  akhirnya jadi pelajaran paling mahal—sekaligus paling
+                  berharga—yang pernah aku pelajari.
+                </p>
+                <span class="blog-read-more"
+                  >Baca selengkapnya <span>→</span></span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Post 2 -->
+          <div class="col-md-4 reveal reveal-delay-2">
+            <div
+              class="blog-card"
+              data-cat="traveling"
+              onclick="window.location = 'blog.html'"
+            >
+              <div
+                class="blog-thumb"
+                style="background: linear-gradient(135deg, #dce8f5, #9bbedd)"
+              >
+                ✈️
+                <span class="cat-badge traveling">Traveling</span>
+              </div>
+              <div class="blog-body">
+                <div class="blog-meta">
+                  <span>20 Mei 2025</span>
+                  <span class="dot">·</span>
+                  <span>8 menit baca</span>
+                </div>
+                <h3 class="blog-title">
+                  Solo trip ke Jogja: Takut, tapi worth it banget
+                </h3>
+                <p class="blog-excerpt">
+                  Pertama kali pergi sendirian ke tempat yang belum pernah
+                  dikunjungi itu rasanya campur aduk. Takut, excited, sepi, tapi
+                  justru dari sana aku nemu ketenangan yang nggak pernah aku
+                  rasain sebelumnya.
+                </p>
+                <span class="blog-read-more"
+                  >Baca selengkapnya <span>→</span></span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Post 3 -->
+          <div class="col-md-4 reveal reveal-delay-3">
+            <div
+              class="blog-card"
+              data-cat="cerita"
+              onclick="window.location = 'blog.html'"
+            >
+              <div
+                class="blog-thumb"
+                style="background: linear-gradient(135deg, #f5ece0, #e0c9b0)"
+              >
+                ☕
+                <span class="cat-badge cerita">Cerita</span>
+              </div>
+              <div class="blog-body">
+                <div class="blog-meta">
+                  <span>10 Mei 2025</span>
+                  <span class="dot">·</span>
+                  <span>4 menit baca</span>
+                </div>
+                <h3 class="blog-title">
+                  Tidur sambil ngoding: ritual malam yang nggak pernah aku
+                  tinggalin
+                </h3>
+                <p class="blog-excerpt">
+                  Kasur, laptop, dan playlist viera yang sama diputar ulang
+                  berkali-kali. Ada yang bilang ini kebiasaan buruk, tapi bagi
+                  aku ini adalah waktu paling produktif sekaligus paling tenang
+                  dalam sehari.
+                </p>
+                <span class="blog-read-more"
+                  >Baca selengkapnya <span>→</span></span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5 reveal">
+          <a href="blog.html" class="btn-outline">Lihat semua tulisan →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== CTA ============== -->
+    <section class="cta-section" id="contact">
+      <div class="container reveal">
+        <div class="cta-card">
+          <p
+            class="section-label warm"
+            style="font-size: 0.85rem; letter-spacing: 0.15em"
+          >
+            say hello!
+          </p>
+          <h2 class="cta-title">ngobrol dulu yuk 👋</h2>
+          <p class="cta-desc">
+            mau kolaborasi, ada pertanyaan, atau sekadar nanya soal proyek yang
+            pernah aku bikin?<br />
+            boleh banget reach out, aku bales kok~
+          </p>
+          <div class="cta-buttons">
+            <a href="mailto:arumjenniv@gmail.com" class="btn-terra"
+              >📧 Kirim Email</a
+            >
+            <a href="portfolio.html" class="btn-outline">Lihat Karyaku</a>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/arumjenni" class="social-link"
+              >🐙 GitHub</a
+            >
+            <a
+              href="https://www.linkedin.com/in/arum-jennivia-sari-101a16372/"
+              class="social-link"
+              >💼 LinkedIn</a
+            >
+            <a href="https://www.tiktok.com/@armjnnn" class="social-link"
+              >🐦 Tiktok</a
+            >
+            <a href="https://www.instagram.com/djenniii_" class="social-link"
+              >📸 Instagram</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== FOOTER ============== -->
+    <footer class="footer-custom">
+      <div class="container">
+        <div class="row gy-3">
+          <div class="col-md-5">
+            <div class="footer-brand">Arum Jennivia Sari</div>
+            <p class="footer-desc">
+              Mahasiswi Teknologi Informasi UB yang percaya bahwa belajar dan
+              berkarya itu nggak ada batas usianya.
+            </p>
+          </div>
+          <div class="col-md-3">
+            <p
+              style="
+                font-weight: 700;
+                font-size: 0.85rem;
+                margin-bottom: 12px;
+                color: var(--text);
+              "
+            >
+              Navigasi
+            </p>
+            <div class="footer-links d-flex flex-column gap-2">
+              <a href="index.html">Home</a>
+              <a href="portfolio.html">Portfolio</a>
+              <a href="blog.html">Blog</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <p
+              style="
+                font-weight: 700;
+                font-size: 0.85rem;
+                margin-bottom: 12px;
+                color: var(--text);
+              "
+            >
+              Sosial Media
+            </p>
+            <div class="footer-links d-flex flex-column gap-2">
+              <a href="https://github.com/arumjenni" class="social-link"
+                >🐙 GitHub</a
+              >
+              <a
+                href="https://www.linkedin.com/in/arum-jennivia-sari-101a16372/"
+                class="social-link"
+                >💼 LinkedIn</a
+              >
+              <a href="https://www.instagram.com/djenniii_" class="social-link"
+                >📸 Instagram</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2025 Arum Jennivia Sari. Dibuat dengan ☕ & 💻</span>
+          <span>Malang, East Java 🌿</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
